@@ -483,3 +483,20 @@ body :is(h1, h2), .hero__title, .details__h, .verdict__head { font-weight: 400 !
 /* no turn arrows under the lock (Eric, 2 Dec: "ta ner knapparna för snurra"): the lock turns by dragging it, and by the
    arrow keys when it has focus */
 .slot__turn, .pdp__turn { display: none !important; }
+
+/* ── 18. Help centre in the same language (Marcus's pages wear laas-skin.css; this file loads after it): the filled
+   buttons, the manual's arrow and the step numbers in flat Ink instead of Deep Teal, an opened "Show me" flat Ink,
+   the white keys with one hairline ── */
+#ls#ls main :is(.download-manual, .button, .urgent-call, .watch-guide-button) { background: var(--ink, #202F30) !important; background-image: none !important; box-shadow: none !important; font-weight: 500 !important; }
+#ls#ls main :is(.download-manual, .button, .urgent-call, .watch-guide-button):hover { background: #1D5F63 !important; }
+#ls#ls main .manual-guide-launch .guide-launch-arrow { background: var(--ink, #202F30) !important; }
+#ls#ls main .manual-guide-launch a:hover .guide-launch-arrow { background: #1D5F63 !important; }
+#ls#ls main .guide-steps > li::before { background: var(--ink, #202F30) !important; font-weight: 500 !important; }
+#ls#ls#ls#ls main details[open] > summary { background: var(--ink, #202F30) !important; background-image: none !important; box-shadow: none !important; }
+#ls#ls#ls#ls main :is(.laas-animation-controls button, .manual-motion-play, .guide-watch, .guide-chips a, details > summary, .clear-search) { background-image: none; box-shadow: inset 0 0 0 1px rgba(32, 47, 48, .14); }
+/* the help hub's three rows: lighter titles, the arrow keys round with one hairline (as the nav's icon buttons) */
+#ls#ls#ls#ls main .help-hub-link { font-weight: 500 !important; }
+#ls#ls#ls#ls main .help-hub-link > span:last-child { border-radius: 999px !important; background: #FFFFFF !important; background-image: none !important; box-shadow: inset 0 0 0 1px rgba(32, 47, 48, .14) !important; }
+#ls#ls#ls#ls main .help-hub-link:hover > span:last-child { background: var(--ink, #202F30) !important; color: #FFFFFF; box-shadow: none !important; }
+#ls#ls#ls#ls main .help-hub-link:hover > span:first-child { color: var(--ink, #202F30) !important; }
+#ls#ls#ls#ls main .manual-guide-launch .guide-launch-arrow { border-radius: 999px !important; box-shadow: none !important; background-image: none !important; }

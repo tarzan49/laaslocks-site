@@ -206,11 +206,19 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
   // before locks go in the cart: one question, so nobody gets a lock they cannot mount. done(true) adds the Flex
   // Mount too, done(false) not. The mounting choice is required (Marcus, 16 Oct): closing it (X, Esc, backdrop) adds nothing.
   // Not asked when a Flex-Mount is in the cart already, or once the visitor has said the frame has holes.
-  let dlg = null, onPick = null;
+  let dlg = null, onPick = null, lastClick = null;
+  document.addEventListener('click', e => { lastClick = e.target; }, true);
   const remember = v => { try { sessionStorage.setItem('laas-flex', v); } catch { /* private mode */ } };
   const saidHoles = () => { try { return sessionStorage.getItem('laas-flex') === 'no'; } catch { return false; } };
-  const ask = done => {
-    if (hasFlex() || saidHoles() || !window.HTMLDialogElement) { done(false); return; }
+  // the choice in the buy card answers it (Eric, 2 Dec: no stop between Buy and the cart); help=true opens the photos
+  // only to show where the holes are, and the answer sets that choice instead of adding anything
+  const ask = (done, help) => {
+    // only a Buy pressed where the choice can be seen (the buy card, or the phone bar under it) uses it; the hero and the
+    // nav Buy never showed it, so they still ask with the photos
+    const where = lastClick && lastClick.closest ? lastClick.closest('.buybox, .void__right, .buybar') : null;
+    const box = where ? document.querySelector('.mount') : null;
+    if (!help && box) { const flex = !!box.querySelector('input[value="flex"]:checked'); if (!flex) remember('no'); done(flex); return; }
+    if (!help && (hasFlex() || saidHoles() || !window.HTMLDialogElement)) { done(false); return; }
     const da = L().lang === 'da', flex = L().money(L().P.flex || 9.99);
     if (!dlg) {
       dlg = document.createElement('dialog');
@@ -237,7 +245,7 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
       <figure><img src="${LAAS_SITE.root}images/ask-holes.webp" alt="" width="480" height="480"><svg class="flex-ask__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" pathLength="1"/></svg><figcaption>${da ? 'Huller' : 'Holes'}</figcaption></figure>
       <figure><img src="${LAAS_SITE.root}images/ask-flex.webp" alt="" width="480" height="480"><figcaption>${da ? 'Ingen huller: Flex-Mount' : 'No holes: Flex-Mount'}</figcaption></figure></div>
       <button class="flex-ask__x" value="cancel" aria-label="${da ? 'Luk' : 'Close'}"></button>
-      <div class="flex-ask__body"><p class="flex-ask__kicker label">${da ? 'Før den kommer i kurven' : 'Before it goes in the cart'}</p>
+      <div class="flex-ask__body">${help ? '' : `<p class="flex-ask__kicker label">${da ? 'Før den kommer i kurven' : 'Before it goes in the cart'}</p>`}
       <h2 id="flex-ask-h">${da ? 'Har dit stel monteringshuller?' : 'Does your frame have mounting holes?'}</h2>
       <p class="flex-ask__hint">${da ? 'Kig ved baghjulet.' : 'Look near the rear wheel.'}</p>
       <button class="flex-ask__no" value="no">${da ? 'Ja, der er monteringshuller.' : 'Yes, it has mounting holes.'}</button>
@@ -259,6 +267,13 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
     return q;
   };
   window.LAAS_CART = { add, qtyOf, setQty, hasFlex, addFlex, addFlexOnly, ask, buy };
+  // "Where are the holes?" under the mounting choice: the two photos, and the answer ticks the choice
+  document.addEventListener('click', e => {
+    const how = e.target.closest('.mount__how');
+    if (!how) return;
+    e.preventDefault();
+    ask(flex => { const f = document.querySelector('.mount input[value="flex"]'), n = document.querySelector('.mount input[value="no"]'); if (f) f.checked = flex; if (n && !flex) n.checked = true; }, true);
+  });
 })();
 
 // the footer's entrance (after 21st.dev "Footer section 1"): once, when it comes into view
@@ -491,4 +506,24 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
   if (!help || !document.getElementById('stage') || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(([e]) => document.documentElement.classList.toggle('help-in-view', e.isIntersecting),
     { rootMargin: '-50% 0px -50% 0px' }).observe(help);
+})();
+
+// In stock: a date range instead of "4–6 days" (Litelok, Apple): 4 to 6 working days from today, Saturdays and Sundays
+// skipped. The words stay in the page for no-script visitors; this only swaps the number for the dates.
+(() => {
+  const lis = document.querySelectorAll('li[data-stock]');
+  if (!lis.length) return;
+  const da = (document.documentElement.lang || '').startsWith('da');
+  const add = n => { const d = new Date(); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; } return d; };
+  const a = add(4), b = add(6);
+  const f = (d, o) => new Intl.DateTimeFormat(da ? 'da-DK' : 'en-GB', o).format(d);
+  const same = a.getMonth() === b.getMonth();
+  const range = da
+    ? (same ? `${a.getDate()}.–${f(b, { day: 'numeric', month: 'short' })}` : `${f(a, { day: 'numeric', month: 'short' })}–${f(b, { day: 'numeric', month: 'short' })}`)
+    : (same ? `${a.getDate()}–${f(b, { day: 'numeric', month: 'short' })}` : `${f(a, { day: 'numeric', month: 'short' })} – ${f(b, { day: 'numeric', month: 'short' })}`);
+  const text = da ? `På lager: hos dig ${range}` : `In stock: with you ${range}`;
+  lis.forEach(li => {
+    const node = [...li.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim());
+    if (node) { node.textContent = text; li.title = da ? 'Levering på 4–6 hverdage' : 'Delivery in 4–6 working days'; }
+  });
 })();

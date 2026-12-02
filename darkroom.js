@@ -248,6 +248,8 @@ const DA = {
   "Keep You Moving warranty": "Keep You Moving-garantien",
   "Keep You Moving warranty: how it works": "Keep You Moving-garantien: sådan virker det",
   "57-day trial:": "57 dages prøvetid:",
+  "Fall in love": "Forelsk dig,",
+  "or your money back": "eller få pengene tilbage",
   "Fall in love or your money back": "Forelsk dig, eller få pengene tilbage",
   "57-day trial: Fall in love or your money back": "57 dages prøvetid: Forelsk dig, eller få pengene tilbage",
   "Every last detail": "Alle detaljer",

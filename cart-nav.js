@@ -241,7 +241,8 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
       <h2 id="flex-ask-h">${da ? 'Har dit stel monteringshuller?' : 'Does your frame have mounting holes?'}</h2>
       <p class="flex-ask__hint">${da ? 'Kig ved baghjulet.' : 'Look near the rear wheel.'}</p>
       <button class="flex-ask__no" value="no">${da ? 'Ja, der er monteringshuller.' : 'Yes, it has mounting holes.'}</button>
-      <button class="flex-ask__no" value="flex">${da ? 'Nej, tilføj Flex-Mount.' : 'No, add Flex-Mount.'} · ${flex}</button></div></form>`;
+      <button class="flex-ask__no" value="flex">${da ? 'Nej, tilføj Flex-Mount.' : 'No, add Flex-Mount.'} · ${flex}</button>
+      <button class="flex-ask__unsure" value="unsure"><b>${da ? 'Ikke sikker?' : 'Not sure?'}</b> ${da ? 'Du behøver ikke måle. 57 dages prøvetid: Forelsk dig, eller få pengene tilbage' : 'Don’t measure. 57-day trial: Fall in love or your money back'}</button></div></form>`;
     onPick = done; dlg.returnValue = ''; dlg.showModal();
   };
   // the whole Buy: ask, then put the locks (and the Flex-Mount) in the cart; then(n) after
@@ -318,8 +319,8 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
   const KEY = 'laas.cart.v1.en';
   const I = () => window.LAAS_I18N || { lang: 'en', P: { lock: 129, flex: 9.99, ship: 9, free: 250 }, money: n => '€' + n };
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v.filter(Boolean) : []; } catch { return []; } };
-  const W = da => da ? { cart: 'Din kurv', empty: 'Din kurv er tom.', shop: 'Se Ring-Lock', sub: 'Subtotal', pair: 'Tilbud på lås nummer to', left: () => 'Tilføj en Ring-Lock mere, og få gratis fragt', free: 'Gratis fragt', go: 'Gå til kassen', view: 'Se kurven', items: n => n === 1 ? '1 vare' : n + ' varer', rm: 'Fjern', less: 'Færre', more: 'Flere' }
-    : { cart: 'Your cart', empty: 'Your cart is empty.', shop: 'See the Ring-Lock', sub: 'Subtotal', pair: 'Second-lock offer', left: () => 'Add a second Ring-Lock and get free shipping', free: 'Free shipping', go: 'Check out', view: 'View cart', items: n => n === 1 ? '1 item' : n + ' items', rm: 'Remove', less: 'Fewer', more: 'More' };
+  const W = da => da ? { cart: 'Din kurv', empty: 'Din kurv er tom.', shop: 'Se Ring-Lock', sub: 'Subtotal', pair: 'Tilbud på lås nummer to', left: () => 'Tilføj en Ring-Lock mere, og få gratis fragt', free: 'Gratis fragt', go: 'Gå til kassen', view: 'Se kurven', items: n => n === 1 ? '1 vare' : n + ' varer', trial: '57 dages prøvetid:', love: 'Forelsk dig, eller få pengene tilbage', label: 'Forudbetalt returlabel i pakken', rm: 'Fjern', less: 'Færre', more: 'Flere' }
+    : { cart: 'Your cart', empty: 'Your cart is empty.', shop: 'See the Ring-Lock', sub: 'Subtotal', pair: 'Second-lock offer', left: () => 'Add a second Ring-Lock and get free shipping', free: 'Free shipping', go: 'Check out', view: 'View cart', items: n => n === 1 ? '1 item' : n + ' items', trial: '57-day trial:', love: 'Fall in love or your money back', label: 'Prepaid return label in the box', rm: 'Remove', less: 'Fewer', more: 'More' };
   const pop = document.createElement('div');
   pop.className = 'minicart'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Cart');
   document.body.append(pop);
@@ -345,6 +346,7 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
       + (disc > 0 ? `<p class="minicart__sub" style="margin-bottom:0;color:var(--muted)"><span>${w.pair}</span><span>−${money(disc)}</span></p>` : '')
       + `<p class="minicart__sub"${disc > 0 ? ' style="margin-top:6px"' : ''}><span>${w.sub}</span><b>${money(sub)}</b></p>`
       + `<p class="minicart__ship"><span>${pct >= 1 ? w.free : w.left()}</span><i style="--p:${pct}"></i></p>`
+      + `<p class="minicart__trial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>${w.trial}</b> ${w.love}<small>${w.label}</small></span></p>`
       + `<div class="minicart__btns"><a class="buy-btn minicart__go" href="${LAAS_SITE.shop}checkout-v2.html">${w.go}</a><a class="minicart__view" href="${LAAS_SITE.shop}cart-v2.html">${w.view}</a></div>`;
   };
   let t = 0;

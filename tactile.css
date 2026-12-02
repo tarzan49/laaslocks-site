@@ -443,3 +443,40 @@ body :is(.buybox, .void--product .void__right) .paywall li:has(img[alt="Klarna"]
   body .void--product .void__right { padding-block: 18px; }
   body .void--product .void__right .badges { margin-top: 10px !important; padding-top: 10px; }
 }
+
+/* ── 17. Premium, the whole site (Eric, 2 Dec: "fortsätt med stilen" after the buy card). The tactile pass of 18 Oct
+   (gradients, top highlights, lifted shadows) gives way to the buy card's language everywhere: flat Ink pills for the
+   main action, white controls with one hairline, cards with a hairline instead of a drop shadow, headings one weight
+   lighter. Brand: Poppins / Inter, Ink / Deep Teal / Chalk, pill shapes, no gradients or shadows ── */
+.buy-btn, .pill-btn, .item__go, .nav__buy {
+  border-radius: 999px; background: var(--ink, #202F30); background-image: none; box-shadow: none !important;
+}
+.buy-btn:hover, .pill-btn:hover, .item__go:hover, .nav__buy:hover { background: #1D5F63; background-image: none; }
+.buy-btn:active, .pill-btn:active, .item__go:active, .nav__buy:active { scale: .985; box-shadow: none !important; }
+.pill-btn:disabled, .buy-btn:disabled, .buy-btn.is-sold, .buy-btn.is-sold:hover { background: var(--ink, #202F30); opacity: .35; }
+/* white controls: one hairline, no gradient, no lift */
+.addon__btn, .ghost:not(.nav__menu), .paytabs span, .fq__rate button, .acc__btn:not(.buy-btn), .flex-ask__no, .flex-ask__x, .turn,
+.chip, .nav__bag, .ghost.nav__menu, .help__talk a, .qty button {
+  background: #FFFFFF; background-image: none; box-shadow: inset 0 0 0 1px rgba(32, 47, 48, .14) !important; text-shadow: none;
+}
+.addon__btn:hover, .ghost:not(.nav__menu):hover, .paytabs span:hover, .fq__rate button:hover, .flex-ask__no:hover, .flex-ask__x:hover,
+.turn:hover, .chip:hover, .nav__bag:hover, .ghost.nav__menu:hover, .help__talk a:hover {
+  background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(32, 47, 48, .4) !important; translate: none;
+}
+.qty button { box-shadow: none !important; background: none; }
+.chip[aria-checked="true"], .chip.is-on { background: var(--ink, #202F30); color: #FFFFFF; box-shadow: none !important; }
+.nav__bag, .ghost.nav__menu, .turn, .flex-ask__x { border-radius: 999px; }
+.flex-ask__no { border-radius: 999px; }
+/* cards: a hairline, not a drop shadow */
+.card, .cart__box, .cart-page:not(.oc-page) .cart__box, .cart-page:not(.oc-page) .item--empty, .item, .phone, .fit3__photo {
+  box-shadow: 0 0 0 1px rgba(32, 47, 48, .08) !important;
+}
+.minicart { box-shadow: 0 0 0 1px rgba(32, 47, 48, .08), 0 16px 40px -20px rgba(32, 47, 48, .3) !important; }
+/* headings: one weight lighter, the size carries them */
+body :is(h1, h2), .hero__title, .details__h, .verdict__head { font-weight: 400 !important; letter-spacing: -0.035em !important; }
+.acc__h, body :is(h3) { font-weight: 500 !important; }
+/* the hero's second line: quiet chalk, not Pale Teal */
+.hero__title span { font-weight: 400 !important; color: rgba(236, 236, 234, .72) !important; letter-spacing: -0.02em !important; }
+/* "Manual & guides": a white row with one hairline, like the rows above it, not a tinted box */
+.help__manual a { background: #FFFFFF !important; background-image: none !important; box-shadow: inset 0 0 0 1px rgba(32, 47, 48, .1) !important; }
+.help__manual a:hover { box-shadow: inset 0 0 0 1px #202F30 !important; }

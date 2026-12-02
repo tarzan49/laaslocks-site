@@ -101,10 +101,14 @@
 #laas-consent:not(.is-open) p{margin:0 0 10px}
 #laas-consent.is-open{max-height:calc(100svh - 32px);overflow:auto}
 @media (min-width:600px){#laas-consent.is-open{left:24px;bottom:24px;right:auto;width:420px}}
-@media (min-width:900px){#laas-consent:not(.is-open){display:flex;align-items:center;gap:24px;border-radius:0;padding:10px 32px;font-size:13.5px}
-  #laas-consent:not(.is-open) p{margin:0;flex:1 1 auto}
-  #laas-consent:not(.is-open) .lc-row{flex:0 0 auto;flex-wrap:nowrap}
-  #laas-consent:not(.is-open) button{min-height:40px;flex:0 0 auto}}
+@media (min-width:900px){#laas-consent:not(.is-open){left:24px;right:auto;bottom:24px;width:380px;max-width:380px;border:0;border-radius:16px;
+  padding:20px;background:#202F30;color:#ECECEA;font-size:13.5px;line-height:1.5;box-shadow:0 16px 40px -16px rgba(32,47,48,.45)}
+  #laas-consent:not(.is-open) p{margin:0 0 14px}
+  #laas-consent:not(.is-open) a{color:#ECECEA}
+  #laas-consent:not(.is-open) .lc-row{flex-wrap:wrap}
+  #laas-consent:not(.is-open) button{min-height:42px;flex:1 1 0;background:#ECECEA;border-color:#ECECEA;color:#202F30}
+  #laas-consent:not(.is-open) button[data-lc="no"]{background:none;color:#ECECEA;border-color:rgba(236,236,234,.6)}
+  #laas-consent:not(.is-open) .lc-pick{flex:1 0 100%;min-height:28px;background:none;border-color:transparent;color:#ECECEA}}
 @media print{#laas-consent{display:none}}`;
 
   let box = null, back = null;

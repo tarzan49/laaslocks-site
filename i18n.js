@@ -291,6 +291,7 @@
   const sw = cls => {
     const p = document.createElement('p');
     p.className = 'lang label' + (cls ? ' ' + cls : ''); p.setAttribute('role', 'group'); p.setAttribute('aria-label', t('Language'));
+    p.translate = false; p.classList.add("notranslate"); // EN and DA stay as they are when the browser translates the page
     p.innerHTML = '<a data-lang="en" hreflang="en">EN</a><i aria-hidden="true">/</i><a data-lang="da" hreflang="da">DA</a>';
     p.querySelectorAll('a').forEach(a => { if (!a.hasAttribute('href')) a.setAttribute('href', a.dataset.lang === lang ? location.pathname.split('/').pop() || './' : alt || '?lang=' + a.dataset.lang); });
     return p;

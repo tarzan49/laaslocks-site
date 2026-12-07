@@ -500,3 +500,6 @@ body :is(h1, h2), .hero__title, .details__h, .verdict__head { font-weight: 400 !
 #ls#ls#ls#ls main .help-hub-link:hover > span:last-child { background: var(--ink, #202F30) !important; color: #FFFFFF; box-shadow: none !important; }
 #ls#ls#ls#ls main .help-hub-link:hover > span:first-child { color: var(--ink, #202F30) !important; }
 #ls#ls#ls#ls main .manual-guide-launch .guide-launch-arrow { border-radius: 999px !important; box-shadow: none !important; background-image: none !important; }
+
+/* the small cart's "second lock, free shipping" line is bold (owner, 7 Dec) */
+.minicart .minicart__ship span { font-weight: 600; color: var(--ink); }

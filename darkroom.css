@@ -2971,3 +2971,6 @@ html:has(#menu:not([hidden])) .nav__bag b { background: var(--green); color: #FF
 
 /* Buy opens the big cart on a phone too: it fits the screen (25 Nov) */
 @media (max-width: 420px){.minicart{width: auto; left: 12px; right: 12px !important;}}
+
+/* phones: the buy chapter grows with its card, so the Trustpilot strip sits under the card and not on it (7 Dec) */
+@media (max-width: 760px) { #buy#buy.void--product { height: auto; min-height: 100svh; } }

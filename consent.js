@@ -112,9 +112,9 @@
 @media print{#laas-consent{display:none}}`;
 
   let box = null, back = null;
-  // how much of the bottom edge the row takes, for the page (--consent-h): the hero keeps its words and its Buy button
+  // how much of the bottom edge it takes, the gap under the card included, for the page (--consent-h): the hero keeps its words and its Buy button
   // above it (tactile.css). 0 once it is answered, or opened as the card
-  const room = () => document.documentElement.style.setProperty('--consent-h', box && !box.classList.contains('is-open') ? box.offsetHeight + 'px' : '0px');
+  const room = () => document.documentElement.style.setProperty('--consent-h', box && !box.classList.contains('is-open') ? Math.ceil(innerHeight - box.getBoundingClientRect().top) + 'px' : '0px');
   addEventListener('resize', room);
   const close = () => {
     if (!box) return;

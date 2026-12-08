@@ -6,7 +6,7 @@ function photo(src,alt,cls=''){return `<img class="${cls}" src="${src}" alt="${e
 function scene(key,i,step){
  const source=step.image;
  if(key==='setup'&&i<2){
-  const app=i===0?'/help-assets/steps/app-welcome.png':'/help-assets/steps/serial-number.jpg';
+  const app=i===0?'/help-assets/steps/app-welcome.webp':'/help-assets/steps/serial-number.jpg';
   return `<div class="mm-product-pair"><div class="mm-screen">${photo(app,step.title)}${i===0?'<span class="mm-highlight mm-add" aria-hidden="true"></span>':''}</div><div class="mm-product">${photo(render,'LAAS Ring-Lock — corrected steel render')}</div></div>`;
  }
  if(key==='unlocking'&&i<2){

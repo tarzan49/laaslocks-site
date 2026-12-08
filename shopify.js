@@ -31,6 +31,12 @@
     // the campaign this visitor came from (cart-nav.js keeps it, 30 days): as utm_* on the link, so Shopify's own
     // attribution sees it, and as order attributes (Additional details on the order), which LAAS HQ reads too
     const p = new URLSearchParams({ locale: lang, ref: 'laaslocks' });
+    // the mail offer (i18n.js): the personal code; Danes pay in kroner and need LAAS99DK too to land on €99 (739 kr).
+    // It only works in Denmark and the checkout warns about it elsewhere, so it goes along for Danes only
+    try {
+      const code = localStorage.getItem('laas.99'), danish = Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Copenhagen' || /^da\b/i.test(navigator.language || '');
+      if (/^LAAS-[A-Z0-9]{6}$/.test(code || '') && Date.now() < Date.UTC(2027, 1, 28, 22, 59, 59)) p.set('discount', code + (danish ? ',LAAS99DK' : ''));
+    } catch {}
     try {
       const u = JSON.parse(localStorage.getItem('laas.utm'));
       if (u && Date.now() - u.t < 30 * 864e5) {

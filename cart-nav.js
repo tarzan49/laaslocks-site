@@ -81,7 +81,7 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
     document.cookie = 'laas_ordered=; path=/; max-age=0';
     try {
       const left = +localStorage.getItem('laas.handoff') || 0;
-      if (left && left <= +m[1]) { localStorage.removeItem(KEY); localStorage.removeItem('laas.handoff'); dispatchEvent(new Event('laas-cart')); }
+      if (left && left <= +m[1]) { localStorage.removeItem(KEY); localStorage.removeItem('laas.handoff'); localStorage.removeItem('laas.99'); dispatchEvent(new Event('laas-cart')); }
     } catch { /* private mode */ }
   };
   ordered();

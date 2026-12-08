@@ -31,6 +31,23 @@
   // a lock, every second lock, a Flex-Mount and shipping (Marcus, 16 Oct): the first lock 129 / 999, every second one
   // 119 / 899, the third back at 129 / 999; two locks ship free. 'free' stays only for old callers
   const PRICES = { en: { lock: 129, second: 119, was: 149, flex: 9.99, ship: 9, free: 250 }, da: { lock: 999, second: 899, was: 1099, flex: 75, ship: 75, free: 1900 } };
+  // the mail offer: a personal code in the link (buy.html?code=LAAS-XXXXXX) makes every lock 99 / 739 for that visitor, kept
+  // until the order (cart-nav.js) or the end of the offer; shopify.js sends the code along to the checkout
+  let mail = null;
+  try {
+    const ok = v => /^LAAS-[A-Z0-9]{6}$/.test(v || '') ? v : null, code = ok((new URLSearchParams(location.search).get('code') || '').trim().toUpperCase());
+    if (code) localStorage.setItem('laas.99', code);
+    mail = code || ok(localStorage.getItem('laas.99'));
+    if (mail && Date.now() > Date.UTC(2027, 1, 28, 22, 59, 59)) { mail = null; localStorage.removeItem('laas.99'); }
+  } catch {}
+  if (mail) {
+    Object.assign(PRICES.en, { lock: 99, second: 99, was: 129 }); Object.assign(PRICES.da, { lock: 739, second: 739, was: 999 });
+    // the normal price's own date does not belong to this price
+    document.querySelectorAll('.price-was small').forEach(el => { el.hidden = true; });
+    // statistics get the address without the code
+    const u = new URL(location.href);
+    if (u.searchParams.has('code')) { u.searchParams.delete('code'); (window.dataLayer = window.dataLayer || [], window.gtag || function () { window.dataLayer.push(arguments); })('set', { page_location: u.href }); }
+  }
   const P = PRICES[lang];
   const lockSum = n => Math.ceil(n / 2) * P.lock + Math.floor(n / 2) * P.second;
   const shipFor = locks => locks >= 2 ? 0 : P.ship;
@@ -291,6 +308,7 @@
   document.querySelectorAll('[data-lang-block]').forEach(el => { el.hidden = el.dataset.langBlock !== lang; });
   // prices written into the page
   document.querySelectorAll('[data-price]').forEach(el => { el.textContent = money(P[el.dataset.price]); });
+  H.classList.remove('is-mail');
 
   // the switch: in the bar on a computer, in the menu on a phone (the same markup as the landing page)
   const sw = cls => {

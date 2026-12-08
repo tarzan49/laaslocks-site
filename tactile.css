@@ -527,3 +527,12 @@ body :is(h1, h2), .hero__title, .details__h, .verdict__head { font-weight: 400 !
 .lock3d:has(.lock3d__spin) .lock3d__floor { display: none; }
 /* the two mounting choices stay on one line */
 @media (max-width: 1400px) { .buybox .mount__opt .fm { display: none; } }
+
+/* the buy page's numbers and the rows under them share one rule, not two */
+.dnum + .specs__list { border-top: 0; }
+.dnum { margin-bottom: 0; }
+/* the landing page on a phone: no empty screen between help and the footer; the Danish heading can breathe */
+@media (max-width: 760px) {
+  .void.void--help { min-height: 0 !important; padding-bottom: 64px; }
+  #insurance .heading { line-height: 1.08; }
+}

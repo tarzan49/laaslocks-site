@@ -55,20 +55,22 @@
   };
   const isLock = i => /^Ring-Lock/.test(i.name), isFlex = i => /Flex/.test(i.name);
   // the second-lock offer: three finish dots, the picture follows the pick
+  // a finish that is sold out (cart-nav.js keeps the list, live from Shopify) is not offered
   let secondFin = null;
+  const soldOut = f => (window.LAAS_SOLD_OUT || []).includes(f);
   const paintSecond = () => {
     const box = $('#offer-second'); if (!box || !secondFin) return;
     const im = $('img', box), src = (window.LAAS_ROOT || '') + 'images/scenes/thumb-' + secondFin + '.webp';
     if (im.getAttribute('src') !== src) im.src = src;
-    $$('[data-pick]', box).forEach(b => { const on = b.dataset.pick === secondFin; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+    $$('[data-pick]', box).forEach(b => { b.hidden = soldOut(b.dataset.pick); const on = b.dataset.pick === secondFin; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
     setText('#offer-second-fin', Object.keys(FIN).find(k => FIN[k] === secondFin));
   };
-  document.addEventListener('click', e => { const p = e.target.closest('[data-pick]'); if (p) { secondFin = p.dataset.pick; paintSecond(); } });
+  document.addEventListener('click', e => { const p = e.target.closest('[data-pick]'); if (p && !soldOut(p.dataset.pick)) { secondFin = p.dataset.pick; paintSecond(); } });
   document.addEventListener('keydown', e => {
     const p = e.target.closest('[data-pick]'); if (!p) return;
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
     e.preventDefault();
-    const all = $$('[data-pick]'), n = all[(all.indexOf(p) + d + all.length) % all.length];
+    const all = $$('[data-pick]').filter(b => !b.hidden), n = all[(all.indexOf(p) + d + all.length) % all.length];
     secondFin = n.dataset.pick; paintSecond(); n.focus();
   });
   const lockCount = items => items.reduce((n, i) => n + (isLock(i) ? i.qty || 1 : 0), 0);
@@ -153,9 +155,11 @@
     let saidNo = false; try { saidNo = sessionStorage.getItem('laas-flex') === 'no'; } catch {}
     if (flex) flex.hidden = !first || items.some(isFlex) || saidNo;
     if (second) {
-      second.hidden = !first || t.locks !== 1;
+      const open = Object.values(FIN).filter(f => !soldOut(f));
+      second.hidden = !first || t.locks !== 1 || !open.length;
+      if (secondFin && soldOut(secondFin)) secondFin = null;
       // the second lock's finish: the first lock's until someone picks another
-      if (first && !secondFin) secondFin = FIN[first.finish] || 'steel';
+      if (first && !secondFin) secondFin = open.includes(FIN[first.finish]) ? FIN[first.finish] : open[0] || null;
       if (first) paintSecond();
     }
 
@@ -219,7 +223,7 @@
         write(items); say(tr('Flex-Mount added.'));
       } else {
         const fin = secondFin || 'steel', name = Object.keys(FIN).find(k => FIN[k] === fin);
-        if (lockCount(items) < MAX) {
+        if (!soldOut(fin) && lockCount(items) < MAX) {
           const same = items.find(i => isLock(i) && i.finish === name);
           if (same) same.qty += 1;
           else items.push({ id: 'ring-lock', name: 'Ring-Lock', finish: name, unit: 129, qty: 1, img: 'images/lock-' + fin + '-render.jpg' });
@@ -234,6 +238,7 @@
   });
   addEventListener('storage', e => { if (e.key === KEY) paint(); });
   addEventListener('pageshow', paint);
+  addEventListener('laas-cart', paint); // the live stock changed (cart-nav.js)
 
   // the checkout's steps, checks and the (demo) order live in checkout.js
 

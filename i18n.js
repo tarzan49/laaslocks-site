@@ -17,6 +17,11 @@
     const q = new URLSearchParams(location.search).get('lang');
     if (q === 'da' || q === 'en') localStorage.setItem('laas-lang', q);
     want = q || localStorage.getItem('laas-lang');
+    // back from Shopify's checkout (its cart link only knows the English cart): the language the buyer left in, once
+    if (/\/cart-v2\.html$/.test(location.pathname)) {
+      if (!want && !/\/da\//.test(location.pathname)) want = sessionStorage.getItem('laas.checkout-lang');
+      sessionStorage.setItem('laas.checkout-lang', '');
+    }
   } catch {}
   // a page with one address for both languages (the 404 page) follows the choice and translates itself
   const lang = alt ? (H.lang === 'da' ? 'da' : 'en') : (want === 'da' ? 'da' : 'en');

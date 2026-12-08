@@ -503,3 +503,27 @@ body :is(h1, h2), .hero__title, .details__h, .verdict__head { font-weight: 400 !
 
 /* the small cart's "second lock, free shipping" line is bold (owner, 7 Dec) */
 .minicart .minicart__ship span { font-weight: 600; color: var(--ink); }
+
+/* a line inside the cart card has only its dashed rule: no frame of its own */
+.cart__box .item { box-shadow: none !important; }
+
+/* the second lock's finishes: one size, also under the pointer (an old hover rule shrank them to 28px) */
+.pick { gap: 4px; margin-left: -6px; }
+.pick button, .pick button:hover { width: 44px; height: 44px; }
+.pick button::before { inset: 7px; }
+.pick button::after { inset: 2px; }
+/* the cart's badge row: three even parts, air above the payment marks */
+.cart__box .co-trust + .cart__pay, .cart .co-trust + .cart__pay { margin-top: 22px !important; }
+.co-trust .badge { align-content: center; min-height: 48px; }
+.co-trust .badge--trial-logo img { height: 46px; }
+.co-trust .badge--vf img { width: 46px; height: 46px; }
+
+/* the empty order page: words and lock straight on the page, no frame */
+.oc-page .cart__wrap > .item--empty { box-shadow: none !important; }
+/* "Where are the holes?": a finger-sized target, the look unchanged */
+.mount__how { position: relative; }
+.mount__how::after { content: ""; position: absolute; inset: -14px -6px; }
+/* the 360 lock's shadow showed through the ring's opening as a grey smudge: gone */
+.lock3d:has(.lock3d__spin) .lock3d__floor { display: none; }
+/* the two mounting choices stay on one line */
+@media (max-width: 1400px) { .buybox .mount__opt .fm { display: none; } }

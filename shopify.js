@@ -47,7 +47,7 @@
   if (ready() && document.documentElement.dataset.checkout === 'shopify') {
     const to = url();
     // the time this cart left for Shopify: after the order, cart-nav.js empties it (the laas_ordered cookie)
-    if (to) try { localStorage.setItem('laas.handoff', String(Date.now())); } catch {}
+    if (to) try { localStorage.setItem('laas.handoff', String(Date.now())); sessionStorage.setItem('laas.checkout-lang', new URL(to).searchParams.get('locale')); } catch {}
     location.replace(to || 'cart-v2.html');
   }
 })();

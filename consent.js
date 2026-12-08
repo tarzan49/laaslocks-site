@@ -79,12 +79,20 @@
     try { if (ok) document.cookie = 'laas_stats=' + (stats ? 1 : 0) + '; domain=laaslocks.com; path=/; max-age=31536000; SameSite=Lax; Secure'; } catch { /* blocked */ }
     if (stats && ok && !loaded) {
       loaded = true;
-      gtag('js', new Date());
-      const set = {}, at = here();
-      if (at) set.page_location = at;
+      // Google's tag comes out of a Tag Manager container (GTM-N5BRFJPS) that counts the page view itself, from what the
+      // browser says: the address bar and document.referrer. What a config call here carries (page_location,
+      // page_referrer, send_page_view) is ignored as a duplicate; seen in the hits themselves, 8 Dec 2026. So the browser
+      // is put right before the tag loads.
+      // One address per page: the address bar takes the page's canonical (same page, same folder, nothing reloads)
+      const at = here();
+      if (at) try { history.replaceState(history.state, '', at); } catch { /* stays as typed */ }
       // sent on from the other language's page (i18n.js): the site the visitor came from, not our own page
-      try { const from = sessionStorage.getItem('laas.ref'); if (from) { set.page_referrer = from; sessionStorage.removeItem('laas.ref'); } } catch { /* blocked */ }
-      gtag('config', GA, set);
+      try {
+        const from = sessionStorage.getItem('laas.ref');
+        if (from) { sessionStorage.removeItem('laas.ref'); Object.defineProperty(document, 'referrer', { configurable: true, get: () => from }); }
+      } catch { /* blocked: Google sees our own page as the referrer */ }
+      gtag('js', new Date());
+      gtag('config', GA);
       const s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;

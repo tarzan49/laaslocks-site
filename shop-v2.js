@@ -100,6 +100,9 @@
       if (edit && !reduce) $$('li[data-key]', list).forEach(li => before.set(li.dataset.key, { top: li.getBoundingClientRect().top, q: $('.item__qty span', li)?.textContent }));
       const had = before.size > 0;
       const label = i => esc(i.name) + (i.finish ? ', ' + esc(i.finish) : '');
+      // the pill under a line: the price date on a lock; "No drilling" on the Flex-Mount in English only (Eric, 8 Dec 2026:
+      // the Danish "Ingen boring" read as English "boring", so the Danish line has no pill)
+      const tag = i => isLock(i) ? tr('Until 31 Dec 2026') : I.lang === 'da' ? '' : 'No drilling';
       list.innerHTML = edit ? items.map((i, idx) => `
         <li class="item" data-key="${esc(i.name + '|' + (i.finish || ''))}">
           <span class="item__pic"><img src="${thumb(i)}" alt="" width="96" height="96" decoding="async"></span>
@@ -107,7 +110,7 @@
             <p class="item__name">${esc(i.name)}</p>
             ${i.finish ? `<p class="item__meta">${esc(i.finish)}</p>` : ''}
             <p class="item__meta">${money(unitOf(i) * i.qty)}</p>
-            <span class="item__tag">${tr(isLock(i) ? 'Until 31 Dec 2026' : 'No drilling')}</span>
+            ${tag(i) ? `<span class="item__tag">${tag(i)}</span>` : ''}
           </div>
           <div class="item__qty" role="group" aria-label="${tr('Quantity')}, ${label(i)}">
             <button type="button" data-step="${idx}" data-d="-1" aria-label="${i.qty <= 1 ? tr('Remove') + ' ' + label(i) : tr('One less')}">${i.qty <= 1 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>' : '−'}</button>

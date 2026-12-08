@@ -4,14 +4,21 @@
 // engines see real Danish pages). The page's <html lang> is the language; data-alt holds the other language's page
 // and data-root the way back to the site root ('../' under /da/), for the pictures the scripts load.
 // The choice is kept in localStorage ('laas-lang'): ?lang=da|en (old links) and a stored choice send you to that
-// language's address. The cart stores what is chosen, not what it costs: every page prices a line from the table
+// language's address. With no choice yet, a browser set to Danish gets the Danish pages. The cart stores what is chosen, not what it costs: every page prices a line from the table
 // below, so a cart filled in English shows kroner on the Danish pages, and the other way round.
 (() => {
   const H = document.documentElement;
   const ROOT = H.dataset.root || '';
   window.LAAS_ROOT = ROOT;
   const alt = H.dataset.alt;
-  const go = to => { const u = new URL(alt, location.href); u.search = location.search.replace(/[?&]lang=\w+/, '').replace(/^&/, '?'); u.hash = location.hash; location.replace(u.href); };
+  // on to this page in the other language. The next page would see this one as the place the visitor came from, so
+  // the site they really came from is kept, once for the statistics (consent.js) and once for the order's source
+  // (cart-nav.js), and this page stays quiet
+  const go = to => {
+    try { if (document.referrer && new URL(document.referrer).origin !== location.origin && !sessionStorage.getItem('laas.ref')) { sessionStorage.setItem('laas.ref', document.referrer); sessionStorage.setItem('laas.ref.cart', document.referrer); } } catch {}
+    window.LAAS_LEAVING = true;
+    const u = new URL(alt, location.href); u.search = location.search.replace(/[?&]lang=\w+/, '').replace(/^&/, '?'); u.hash = location.hash; location.replace(u.href);
+  };
   let want = null;
   try {
     const q = new URLSearchParams(location.search).get('lang');
@@ -23,6 +30,11 @@
       sessionStorage.setItem('laas.checkout-lang', '');
     }
   } catch {}
+  // no choice made yet: a browser that lists Danish among its languages gets the Danish pages, so the prices are in
+  // kroner and Shopify's checkout is in Danish from the start (8 Dec 2026: four in five visitors from Denmark were
+  // reading the English pages, with euro prices, and then met kroner in the checkout). Nothing is stored: EN in the bar
+  // is one click away, and that click is remembered
+  if (!want) try { if ((navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).some(l => /^da\b/i.test(l || ''))) want = 'da'; } catch {}
   // a page with one address for both languages (the 404 page) follows the choice and translates itself
   const lang = alt ? (H.lang === 'da' ? 'da' : 'en') : (want === 'da' ? 'da' : 'en');
   if (!alt) H.lang = lang;

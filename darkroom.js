@@ -272,7 +272,7 @@ const DA = {
   "Call LAAS": "Ring til LAAS", "Call LAAS ↗": "Ring til LAAS ↗",
   "Ring-Lock": "Ring-Lock",
   "Locks you can love. · © 2026 LAAS ApS · Designed in Copenhagen": "Locks you can love. · © 2026 LAAS ApS · Designet i København",
-  "Shipping €9, free with two locks": "Fragt 75 kr., gratis med to låse",
+  "Shipping €9, free with two locks": "Fragt 75 kr, gratis med to låse",
   "Lock manually like any other bike lock.": "Lås med hånden som enhver anden cykellås.",
   "Unlock with the app, even without internet.": "Lås op med appen, også uden internet.",
   "Don’t measure. 57-day trial: Fall in love or your money back": "Du behøver ikke måle. 57 dages prøvetid: Forelsk dig, eller få pengene tilbage",

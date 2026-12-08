@@ -19,7 +19,10 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
     const q = new URLSearchParams(location.search), out = {};
     ['source', 'medium', 'campaign', 'content', 'term'].forEach(k => { const v = q.get('utm_' + k); if (v) out[k] = v.slice(0, 100); });
     let ref = '';
-    try { const r = document.referrer && new URL(document.referrer).hostname; if (r && !/(^|\.)laaslocks\.com$|^laas\.me$|github\.io$|^localhost$|^127\./.test(r) && r !== location.hostname) ref = r; } catch {}
+    // sent on from the other language's page (i18n.js): the site the visitor came from was kept there, read it once
+    let from = document.referrer;
+    try { const kept = sessionStorage.getItem('laas.ref.cart'); if (kept) { from = kept; sessionStorage.removeItem('laas.ref.cart'); } } catch {}
+    try { const r = from && new URL(from).hostname; if (r && !/(^|\.)laaslocks\.com$|^laas\.me$|github\.io$|^localhost$|^127\./.test(r) && r !== location.hostname) ref = r; } catch {}
     if (!Object.keys(out).length && !ref) return;
     if (ref) out.referrer = ref;
     out.landing = location.pathname.slice(0, 100);

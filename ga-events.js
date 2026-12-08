@@ -47,7 +47,9 @@
   // GA4 e-commerce: the cart's prices are in euro (buy.js PRICE; the checkout may charge in kroner)
   const CUR = 'EUR';
   const price = k => { const i = read().find(x => what(x) === k); return i ? +i.unit || 0 : k === 'Flex-Mount' ? 9.99 : 129; };
-  const item = (k, q, p = price(k)) => ({ item_id: k === 'Flex-Mount' ? 'flex-mount' : 'ring-lock', item_name: k,
+  // the id is Shopify's product handle ("ring-lock-steel", "flex-mount"), the same one the checkout's pixel sends: one
+  // product is one row in GA4, from the page to the order
+  const item = (k, q, p = price(k)) => ({ item_id: k.toLowerCase().replace(/\s+/g, '-'), item_name: k,
     item_variant: k === 'Flex-Mount' ? undefined : k.replace('Ring-Lock ', ''), price: p, quantity: q });
   const money = list => Math.round(list.reduce((v, i) => v + i.price * i.quantity, 0) * 100) / 100;
   const cartItems = () => { const t = tally(); return Object.keys(t).map(k => item(k, t[k])); };
@@ -65,8 +67,9 @@
     const name = label(el), where = area(el);
     if (name + where === last && e.timeStamp - lastAt < 500) return; // a double click is one
     last = name + where; lastAt = e.timeStamp;
-    if (/checkout-v2\.html/.test(el.getAttribute('href') || '') || /^(check out|gå til kassen)$/i.test(name)) {
-      const list = cartItems();
+    // the step to the checkout; with nothing in the cart (emptied in another tab) it is a click like any other
+    const list = /checkout-v2\.html/.test(el.getAttribute('href') || '') || /^(check out|gå til kassen)$/i.test(name) ? cartItems() : [];
+    if (list.length) {
       send('begin_checkout', { area: where, locks: locks(tally()), currency: CUR, value: money(list), items: list });
       return;
     }
@@ -149,22 +152,45 @@
     }, 1500);
   }, true);
 
-  // the buy page seen: GA4's view_item, the first step of the shop funnel (once per page view; also when the visitor says
-  // yes to statistics only after the page opened)
-  if (/\/buy(\.html)?$/.test(location.pathname)) {
-    let seen = false;
+  // the product seen: GA4's view_item, the first step of the shop funnel (once per page view; also when the visitor says
+  // yes to statistics only after the page opened). The buy page is the product. On the home page it is the buy section,
+  // once it has been on screen for a second: locks go in the cart from there too, and a cart with no product seen
+  // before it falls out of GA4's funnel.
+  const buyPage = /\/buy(\.html)?$/.test(location.pathname);
+  const buyPart = buyPage ? null : document.querySelector('section#buy.void--product');
+  if (buyPage || buyPart) {
+    let seen = false, shown = buyPage;
     const view = () => {
-      if (seen || !(window.laasConsent && window.laasConsent.statistics)) return;
+      if (seen || !shown || !(window.laasConsent && window.laasConsent.statistics)) return;
       seen = true;
       const it = item('Ring-Lock Steel', 1, 129);
       send('view_item', { currency: CUR, value: 129, items: [it] });
     };
     view();
     addEventListener('laas-consent', view);
+    if (buyPart && 'IntersectionObserver' in window) {
+      let stay = 0;
+      const io = new IntersectionObserver(([e]) => {
+        clearTimeout(stay);
+        // 40% of the section, or half the screen where the section is taller than the screen
+        if (e.isIntersecting && (e.intersectionRatio >= 0.4 || e.intersectionRect.height >= innerHeight * 0.5)) {
+          stay = setTimeout(() => { shown = true; io.disconnect(); view(); }, 1000);
+        }
+      }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1] });
+      io.observe(buyPart);
+    }
   }
 
-  // a missing page (404.html answers for any address that does not exist; i18n.js may have put its title in Danish)
+  // a missing page (404.html answers for any address that does not exist; i18n.js may have put its title in Danish);
+  // also when the visitor says yes to statistics on that page
   if (/^(Page not found|Siden findes ikke)/.test(document.title)) {
-    send('page_not_found', { path: location.pathname.slice(0, 100) });
+    let told = false;
+    const miss = () => {
+      if (told || !(window.laasConsent && window.laasConsent.statistics)) return;
+      told = true;
+      send('page_not_found', { path: location.pathname.slice(0, 100) });
+    };
+    miss();
+    addEventListener('laas-consent', miss);
   }
 })();

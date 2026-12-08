@@ -100,9 +100,8 @@
       if (edit && !reduce) $$('li[data-key]', list).forEach(li => before.set(li.dataset.key, { top: li.getBoundingClientRect().top, q: $('.item__qty span', li)?.textContent }));
       const had = before.size > 0;
       const label = i => esc(i.name) + (i.finish ? ', ' + esc(i.finish) : '');
-      // the pill under a line: the price date on a lock; "No drilling" on the Flex-Mount in English only (Eric, 8 Dec 2026:
-      // the Danish "Ingen boring" read as English "boring", so the Danish line has no pill)
-      const tag = i => isLock(i) ? tr('Until 31 Dec 2026') : I.lang === 'da' ? '' : 'No drilling';
+      // the pill under a line: the price date on a lock; nothing on the Flex-Mount (Eric, 8 Dec 2026: "No drilling" removed)
+      const tag = i => isLock(i) ? tr('Until 31 Dec 2026') : '';
       list.innerHTML = edit ? items.map((i, idx) => `
         <li class="item" data-key="${esc(i.name + '|' + (i.finish || ''))}">
           <span class="item__pic"><img src="${thumb(i)}" alt="" width="96" height="96" decoding="async"></span>

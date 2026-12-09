@@ -6,6 +6,27 @@
 <title>Page not found · LAAS</title>
 <meta name="description" content="This page is not here.">
 <meta name="theme-color" content="#ECECEA">
+<script>
+// Old and guessed addresses go straight to the page they mean (the old shop had /products, /cart and /policies);
+// every other unknown address gets the page below.
+(function () {
+  var home = "/", p = location.pathname.toLowerCase().replace(/\/+$/, ""), m;
+  var map = [
+    [/\/(products|collections)(\/.*)?$|\/(shop|store|ring-lock)$/, "buy.html"],
+    [/\/(cart|checkout)$/, "cart-v2.html"],
+    [/\/(returns?|refunds?|policies\/refund-policy)$/, "shipping.html#returns"],
+    [/\/(delivery|policies\/shipping-policy)$/, "shipping.html"],
+    [/\/trial$/, "promises.html#trial"],
+    [/\/warranty$/, "promises.html#keep-moving"],
+    [/\/(contact|contact-us|pages\/contact)$/, "faq.html#support"]
+  ];
+  // the question mark part (campaign tags) comes along
+  function go(to) { var h = to.split("#"); location.replace(home + h[0] + location.search + (h[1] ? "#" + h[1] : "")); }
+  for (var i = 0; i < map.length; i++) if (map[i][0].test(p)) return go(map[i][1]);
+  // /en/... was the old shop's English prefix: the same page without it
+  if ((m = /\/en(\/[a-z0-9.\/-]*)?$/.exec(p)) && !/\/en\/en(\/|$)/.test(p)) go((m[1] || "/").slice(1));
+})();
+</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

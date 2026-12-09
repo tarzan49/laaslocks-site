@@ -511,14 +511,31 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
     { rootMargin: '-50% 0px -50% 0px' }).observe(help);
 })();
 
-// In stock: a date range instead of "4–6 days" (Litelok, Apple): 4 to 6 working days from today, Saturdays and Sundays
-// skipped. The words stay in the page for no-script visitors; this only swaps the number for the dates.
+// In stock: a date range instead of "4–6 days" (Litelok, Apple): working days from today, with Saturdays, Sundays and
+// the Christmas and New Year days (24–26 and 31 Dec, 1 Jan) skipped. The words stay in the page for no-script visitors;
+// this only swaps the number for the dates.
+// Eight countries get 4–6 working days; to every other country the checkout says 5–7 (shipping.html). So an English
+// page read outside those eight shows 5–7, in the dates and wherever the page says "4–6 days". Where the visitor is
+// comes from the browser's time zone. An unknown zone, and every Danish page, keeps 4–6.
 (() => {
+  const da = (document.documentElement.lang || '').startsWith('da');
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  const near = /^Europe\/(Copenhagen|Stockholm|Berlin|Busingen|Amsterdam|Brussels|Vienna|Helsinki|Mariehamn|Paris)$/;
+  const far = !da && tz.includes('/') && !tz.startsWith('Etc/') && !near.test(tz);
+  const lo = far ? 5 : 4, hi = far ? 7 : 6;
+  if (far) {
+    // "4–6 days" and "4–6" on its own become 5–7; "4–6 working days" names the eight countries and stays
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) {
+      if (!n.nodeValue.includes('4–6') || n.parentElement.closest('script, style, noscript, template, [data-lang-block="da"]')) continue;
+      n.nodeValue = n.nodeValue.replace(/4–6(?! working days)/g, '5–7');
+    }
+  }
   const lis = document.querySelectorAll('li[data-stock]');
   if (!lis.length) return;
-  const da = (document.documentElement.lang || '').startsWith('da');
-  const add = n => { const d = new Date(); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; } return d; };
-  const a = add(4), b = add(6);
+  const off = d => !(d.getDay() % 6) || (d.getMonth() === 11 && [24, 25, 26, 31].includes(d.getDate())) || (d.getMonth() === 0 && d.getDate() === 1);
+  const add = n => { const d = new Date(); while (n > 0) { d.setDate(d.getDate() + 1); if (!off(d)) n--; } return d; };
+  const a = add(lo), b = add(hi);
   const f = (d, o) => new Intl.DateTimeFormat(da ? 'da-DK' : 'en-GB', o).format(d);
   const same = a.getMonth() === b.getMonth();
   const range = da
@@ -527,6 +544,6 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
   const text = da ? `På lager: hos dig ${range}` : `In stock: with you ${range}`;
   lis.forEach(li => {
     const node = [...li.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim());
-    if (node) { node.textContent = text; li.title = da ? 'Levering på 4–6 hverdage' : 'Delivery in 4–6 working days'; }
+    if (node) { node.textContent = text; li.title = da ? 'Levering på 4–6 hverdage' : `Delivery in ${lo}–${hi} working days`; }
   });
 })();

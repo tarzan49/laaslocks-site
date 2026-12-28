@@ -1,6 +1,6 @@
 // LAAS · the cart and the checkout, in the new design (cart-v2.html, checkout-v2.html)
 // The data is exactly the old cart's (laas.js): localStorage 'laas.cart.v1.en', an
-// array of {name, finish, unit, qty, img}. €129 a lock, €9.99 a Flex-Mount, €9 flat
+// array of {name, finish, unit, qty, img}. €149 a lock, €9.99 a Flex-Mount, €9 flat
 // shipping, free over €250. Old carts are normalised on every read the way laas.js
 // does it, so both designs can read and write the same cart.
 // The checkout's steps and its demo order are in checkout.js. Nothing is sent anywhere.
@@ -15,7 +15,7 @@
   // at most 15 locks in one order (all finishes together), and so at most 15 Flex-Mounts.
   // The prices come from i18n.js: euro in English, kroner in Danish. A line is priced by what it is, never by
   // the number stored with it, so the same cart reads right in either language.
-  const I = window.LAAS_I18N || { lang: 'en', P: { lock: 129, flex: 9.99, ship: 9, free: 250 }, t: s => s, money: n => '€' + n };
+  const I = window.LAAS_I18N || { lang: 'en', P: { lock: 149, flex: 9.99, ship: 9, free: 250 }, t: s => s, money: n => '€' + n };
   const { t: tr, money } = I;
   const LOCK = I.P.lock, FLEX = I.P.flex, FLAT_SHIP = I.P.ship, FREE_SHIP = I.P.free, MAX = 15;
   const FIN = { Steel: 'steel', Copper: 'copper', Black: 'black' };
@@ -32,7 +32,7 @@
         .replace(/^O-Lock/, 'Ring-Lock');
       delete i.trial; delete i.trialFlex;
       // the stored unit stays in euro (what the shop is priced in); the page prices from unitOf()
-      if (/^Ring-Lock/.test(i.name)) { i.unit = 129; i.id = 'ring-lock'; }
+      if (/^Ring-Lock/.test(i.name)) { i.unit = 149; i.id = 'ring-lock'; }
       if (/Flex/.test(i.name)) { i.unit = 9.99; i.id = 'flex-mount'; i.name = 'Flex-Mount'; }
       // the finish is Steel (as in the Drive copy); carts from before say Silver
       if (/^(Silver|Sølv|Stål)$/.test(i.finish || '')) i.finish = 'Steel';
@@ -101,7 +101,6 @@
       const had = before.size > 0;
       const label = i => esc(i.name) + (i.finish ? ', ' + esc(i.finish) : '');
       // the pill under a line: the price date on a lock; nothing on the Flex-Mount (Eric, 8 Dec 2026: "No drilling" removed)
-      const tag = i => isLock(i) ? tr('Until 31 Dec 2026') : '';
       list.innerHTML = edit ? items.map((i, idx) => `
         <li class="item" data-key="${esc(i.name + '|' + (i.finish || ''))}">
           <span class="item__pic"><img src="${thumb(i)}" alt="" width="96" height="96" decoding="async"></span>
@@ -109,7 +108,6 @@
             <p class="item__name">${esc(i.name)}</p>
             ${i.finish ? `<p class="item__meta">${esc(i.finish)}</p>` : ''}
             <p class="item__meta">${money(unitOf(i) * i.qty)}</p>
-            ${tag(i) ? `<span class="item__tag">${tag(i)}</span>` : ''}
           </div>
           <div class="item__qty" role="group" aria-label="${tr('Quantity')}, ${label(i)}">
             <button type="button" data-step="${idx}" data-d="-1" aria-label="${i.qty <= 1 ? tr('Remove') + ' ' + label(i) : tr('One less')}">${i.qty <= 1 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>' : '−'}</button>
@@ -228,7 +226,7 @@
         if (!soldOut(fin) && lockCount(items) < MAX) {
           const same = items.find(i => isLock(i) && i.finish === name);
           if (same) same.qty += 1;
-          else items.push({ id: 'ring-lock', name: 'Ring-Lock', finish: name, unit: 129, qty: 1, img: 'images/lock-' + fin + '-render.jpg' });
+          else items.push({ id: 'ring-lock', name: 'Ring-Lock', finish: name, unit: 149, qty: 1, img: 'images/lock-' + fin + '-render.jpg' });
           write(items); say(tr('A second Ring-Lock added.') + ' ' + name);
         }
       }

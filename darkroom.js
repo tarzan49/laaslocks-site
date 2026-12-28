@@ -24,7 +24,7 @@ const DA = {
   'Keyless': 'Nøglefri', 'Find My': 'Find My', 'Varefakta': 'Varefakta', 'Will it fit?': 'Passer den?', 'Fit': 'Pasform', 'Buy': 'Køb', 'FAQ': 'FAQ',
   'Ring-Lock': 'Ring-Lock', 'Shipping': 'Fragt', 'Support': 'Support', 'Yours': 'Din lås', 'Returns': 'Returnering', 'Cart': 'Kurv',
   // the orbit and the seal
-  'KEYLESS · INSURANCE-APPROVED IN DENMARK · FITS MOST BIKES · €129 ·': 'NØGLEFRI · FORSIKRINGSGODKENDT I DANMARK · PASSER TIL DE FLESTE CYKLER · 999 KR ·',
+  'KEYLESS · INSURANCE-APPROVED IN DENMARK · FITS MOST BIKES · €149 ·': 'NØGLEFRI · FORSIKRINGSGODKENDT I DANMARK · PASSER TIL DE FLESTE CYKLER · 1.099 KR ·',
   'VAREFAKTA · VK 37868 · VF 5029:4 · INSURANCE-APPROVED IN DENMARK ·': 'VAREFAKTA · VK 37868 · VF 5029:4 · FORSIKRINGSGODKENDT I DANMARK ·',
   '63 mm clearance': '63 mm frigang', 'mm tyre': 'mm dæk', '42 mm tyre': '42 mm dæk',
   // the poster
@@ -126,8 +126,8 @@ const DA = {
   'Add the Flex-Mount (€9.99) when you order. It holds the lock on a frame without holes.': 'Tilføj Flex-Mount (75 kr.), når du bestiller. Den holder låsen på et stel uden huller.',
   // 05 buy (the finish names stay Steel, Copper and Black, as in the Drive copy)
   'Steel. Copper. Black.': 'Steel. Copper. Black.', 'Same lock, same price, three finishes. Pick the one that suits your bike.': 'Samme lås, samme pris, tre udgaver. Vælg den, der passer til din cykel.',
-  'Drag to turn': 'Træk for at dreje', 'Intro price until 31 Dec 2026': 'Intropris til 31. dec. 2026',
-  'Price until 31 Dec 2026': 'Pris til 31. dec. 2026', 'from 1 Jan 2027': 'fra 1. jan. 2027',
+  'Drag to turn': 'Træk for at dreje', 
+  
   'Buy now': 'Køb nu', 'Sold out': 'Udsolgt', 'Added': 'Tilføjet', 'promise': 'løfte', 'Shipping €9, free over €250': 'Fragt 75 kr, gratis over 1.900 kr',
   'From Trustpilot, shortened where marked […]. LAAS does not check them; Trustpilot shows all reviews, including the less positive ones. Most are from our Kickstarter backers.': 'Fra Trustpilot, forkortet hvor der står […]. LAAS kontrollerer dem ikke; Trustpilot viser alle anmeldelser, også de mindre positive. De fleste er fra vores Kickstarter-backere.',
   '57-day returns': '57 dages returret', 'Day trial': 'dages prøvetid', 'Promise': 'Løfte', 'Read our reviews': 'Læs vores anmeldelser', 'In stock: delivered in 4–6 days': 'På lager: leveres på 4–6 dage', 'See how it mounts on your bike': 'Se hvordan den monteres på cyklen', 'Cancel before it ships and get all your money back (your legal right)': 'Annullér, før den sendes, og få alle pengene tilbage (din ret efter loven)', '3.7': '3,7', 'Free shipping over €250': 'Gratis fragt over 1.900 kr', '9 reviews': '9 anmeldelser', 'LAAS on Trustpilot: 3.8 out of 5 from 9 reviews': 'LAAS på Trustpilot: 3,8 ud af 5 fra 9 anmeldelser', 'Ringo W., Germany': 'Ringo W., Tyskland', 'D. A., Switzerland': 'D. A., Schweiz', 'R. I., United Kingdom': 'R. I., Storbritannien', 'Two-year right to complain': '2 års reklamationsret',
@@ -217,7 +217,6 @@ const DA = {
   "Call LAAS": "Ring til LAAS", "Call LAAS ↗": "Ring til LAAS ↗",
   "warranty": "løfte",
   "Keep You Moving warranty: how it works": "Keep You Moving-løftet: sådan virker det",
-  "Introductory price through 31 December 2026": "Introduktionspris til 31. december 2026",
   "Too cool for keys": "For cool til nøgler",
   "The keyless bike lock that works with Apple Find My": "Den nøglefri ringlås, der virker med Apple Find My",
   "Stressing it’s gone?": "Bange for, at den er væk?",
@@ -300,7 +299,7 @@ if (lang === 'da' && !document.documentElement.dataset.built) {
   const nodes = []; let n; while ((n = w.nextNode())) if (!n.parentElement.closest('script,style')) nodes.push(n);
   nodes.forEach(n => { const key = n.nodeValue.replace(/ /g, ' ').replace(/\s+/g, ' ').trim(); if (DA[key]) n.nodeValue = n.nodeValue.replace(n.nodeValue.trim(), DA[key]); });
   // prices in kroner, as the Danish cart and checkout show them (i18n.js)
-  $$('.price-line strong').forEach(el => { el.textContent = '999 kr'; }); $$('.price-line [data-price="was"]').forEach(el => { el.textContent = '1.099 kr'; }); $$('[data-price="lock"]').forEach(el => { el.textContent = '999 kr'; });
+  $$('.price-line strong').forEach(el => { el.textContent = '1.099 kr'; }); $$('.price-line [data-price="was"]').forEach(el => { el.textContent = '1.099 kr'; }); $$('[data-price="lock"]').forEach(el => { el.textContent = '1.099 kr'; });
   $$('[aria-label]').forEach(el => { const v = DA[el.getAttribute('aria-label')]; if (v) el.setAttribute('aria-label', v); });
   $$('[alt]').forEach(el => { const v = DA[el.getAttribute('alt')]; if (v) el.setAttribute('alt', v); });
 }

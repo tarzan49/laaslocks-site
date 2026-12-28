@@ -6,7 +6,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const I = window.LAAS_I18N || { lang: 'en', P: { lock: 129, flex: 9.99, ship: 9, free: 250 }, t: s => s, money: n => '€' + n };
+  const I = window.LAAS_I18N || { lang: 'en', P: { lock: 149, flex: 9.99, ship: 9, free: 250 }, t: s => s, money: n => '€' + n };
   const tr = I.t, money = I.money;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KEY = 'laas.cart.v1.en', FORM_KEY = 'laas.checkout.v1', ORDER_KEY = 'laas.order.last';

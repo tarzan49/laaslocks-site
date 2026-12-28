@@ -32,7 +32,7 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
 })();
 (() => {
   const KEY = 'laas.cart.v1.en';
-  const PRICE = 129, MAX_LOCKS = 15;
+  const PRICE = 149, MAX_LOCKS = 15;
   const NAME = { steel: 'Steel', copper: 'Copper', black: 'Black' };
   // the language and the prices (i18n.js); the plain English fallback when it is missing
   const L = () => window.LAAS_I18N || { lang: 'en', P: { lock: PRICE }, money: n => '€' + n, t: s => s };
@@ -335,7 +335,7 @@ window.LAAS_SITE = window.LAAS_SITE || (() => {
   // hovering only where there is a mouse; Buy opens it everywhere (window.LAAS_MINICART.open)
   const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const KEY = 'laas.cart.v1.en';
-  const I = () => window.LAAS_I18N || { lang: 'en', P: { lock: 129, flex: 9.99, ship: 9, free: 250 }, money: n => '€' + n };
+  const I = () => window.LAAS_I18N || { lang: 'en', P: { lock: 149, flex: 9.99, ship: 9, free: 250 }, money: n => '€' + n };
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v.filter(Boolean) : []; } catch { return []; } };
   const W = da => da ? { cart: 'Din kurv', empty: 'Din kurv er tom.', shop: 'Se Ring-Lock', sub: 'Subtotal', pair: 'Tilbud på lås nummer to', left: () => 'Tilføj en Ring-Lock mere, og få gratis fragt', free: 'Gratis fragt', go: 'Gå til kassen', view: 'Se kurven', items: n => n === 1 ? '1 vare' : n + ' varer', trial: '57 dages prøvetid:', love: 'Forelsk dig, eller få pengene tilbage', label: 'Forudbetalt returlabel i pakken', rm: 'Fjern', less: 'Færre', more: 'Flere' }
     : { cart: 'Your cart', empty: 'Your cart is empty.', shop: 'See the Ring-Lock', sub: 'Subtotal', pair: 'Second-lock offer', left: () => 'Add a second Ring-Lock and get free shipping', free: 'Free shipping', go: 'Check out', view: 'View cart', items: n => n === 1 ? '1 item' : n + ' items', trial: '57-day trial:', love: 'Fall in love or your money back', label: 'Prepaid return label in the box', rm: 'Remove', less: 'Fewer', more: 'More' };

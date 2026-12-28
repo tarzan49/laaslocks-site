@@ -14,8 +14,8 @@
 
   /* ---------------------------------------------------------------- cart */
   const CART_KEY = 'laas.cart.v1.en';  // laas.js: 'laas.cart.v1.' + (DA ? 'da' : 'en')
-  const PRICE = 129;                    // what the cart stores (euro); the page shows i18n.js's price
-  const I = window.LAAS_I18N || { P: { lock: 129 }, t: s => s, money: n => '€' + n }, tr = I.t;
+  const PRICE = 149;                    // what the cart stores (euro); the page shows i18n.js's price
+  const I = window.LAAS_I18N || { P: { lock: 149 }, t: s => s, money: n => '€' + n }, tr = I.t;
   const NAME = { steel: 'Steel', copper: 'Copper', black: 'Black' };
   const readCart = () => {
     try { const v = JSON.parse(localStorage.getItem(CART_KEY)); return Array.isArray(v) ? v : []; } catch { return []; }
